@@ -1,0 +1,220 @@
+/* ===== FONT & RESET ===== */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  background: linear-gradient(145deg, #f0f2f5, #e3e6ea);
+  color: #333;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== NAVBAR ===== */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background-color: #343a40;
+  color: white;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 20px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.navbar .mx-auto {
+  font-weight: 600;
+  font-size: 20px;
+  color: #ecf0f1;
+}
+
+/* ===== SIDEBAR ===== */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: 0;
+  width: 280px; /* tăng chiều rộng */
+  height: calc(100% - 60px);
+  background: #1e272e;
+  color: #fff;
+  overflow-y: auto;
+  padding-top: 20px;
+  z-index: 999;
+  box-shadow: 2px 0 6px rgba(0, 0, 0, 0.15);
+  transition: width 0.3s ease-in-out;
+}
+
+.sidebar h5 {
+  padding-left: 24px;
+  font-size: 17px;
+  color: #f1c40f;
+  margin-bottom: 20px;
+}
+
+.sidebar a {
+  color: #dcdde1;
+  display: block;
+  padding: 12px 24px;
+  font-weight: 500;
+  text-decoration: none;
+  border-left: 4px solid transparent;
+  transition: all 0.2s ease-in-out;
+}
+
+.sidebar a:hover {
+  background-color: #2f3640;
+  color: #f1f2f6;
+  border-left: 4px solid #f1c40f;
+  transform: scale(1.02);
+}
+
+/* ===== MAIN CONTENT ===== */
+.content {
+  margin-left: 280px; /* phải khớp với .sidebar width */
+  margin-top: 60px;
+  padding: 40px 50px;
+  background-image:
+    linear-gradient(to right, rgba(0, 0, 0, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.02) 1px, transparent 1px);
+  background-size: 40px 40px;
+  min-height: calc(100vh - 60px);
+  transition: margin-left 0.3s ease-in-out;
+}
+
+/* ===== CARDS ===== */
+.card {
+  border-radius: 14px;
+  border: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+  padding: 25px;
+  background-color: #ffffff;
+  transition: transform 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+}
+
+.card h4,
+.card h5 {
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #2c3e50;
+}
+
+/* ===== FORM INPUTS ===== */
+input.form-control {
+  border-radius: 10px;
+  border: 1px solid #ced4da;
+  box-shadow: none;
+  padding: 10px 14px;
+}
+
+input.form-control:focus {
+  border-color: #3498db;
+  box-shadow: 0 0 0 0.2rem rgba(52, 152, 219, 0.25);
+}
+
+/* ===== BUTTONS ===== */
+.btn {
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-weight: 500;
+  transition: all 0.3s ease-in-out;
+}
+
+.btn-primary {
+  background: linear-gradient(to right, #2980b9, #3498db);
+  border: none;
+  color: #fff;
+}
+
+.btn-warning {
+  background: linear-gradient(to right, #f39c12, #f1c40f);
+  border: none;
+  color: #212529;
+}
+
+.btn-success {
+  background: linear-gradient(to right, #27ae60, #2ecc71);
+  border: none;
+  color: #fff;
+}
+
+.btn-outline-dark {
+  border: 1px solid #333;
+  color: #333;
+}
+
+.btn-outline-dark:hover {
+  background-color: #333;
+  color: #fff;
+}
+
+/* ===== TABLE ===== */
+.table thead {
+  background-color: #f8f9fa;
+}
+
+.table th {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.table-striped > tbody > tr:nth-child(odd) {
+  background-color: #f2f4f7;
+}
+
+.table-hover tbody tr:hover {
+  background-color: #e8f0fe;
+}
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  top: 80px;
+  right: 20px;
+  background-color: #28a745;
+  color: white;
+  padding: 12px 20px;
+  border-radius: 6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  transition: opacity 0.5s;
+  z-index: 2000;
+}
+
+.toast.show {
+  opacity: 1;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+  .sidebar {
+    display: none;
+  }
+
+  .content {
+    margin: 60px 0 0 0;
+    padding: 20px;
+  }
+
+  .navbar .mx-auto {
+    font-size: 16px;
+  }
+
+  .card {
+    padding: 20px;
+  }
+}
